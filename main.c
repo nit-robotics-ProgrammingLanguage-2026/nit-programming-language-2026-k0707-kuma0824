@@ -6,12 +6,42 @@ int main(void)
 {
     int n;
     scanf("%d", &n);
-    /* TODO: 課題0707 */
+
+    if (n > 10000)
+    {
+        printf("NG");
+        return 0;
+    }
+
+    int count = 0;
+
+    for (int number = 1; number <= n; number++)
+    {
+        if (is_prime(number))
+        {
+            count++;
+        }
+    }
+
+    printf("%d", count);
+
     return 0;
 }
 
 int is_prime(int x)
 {
-    /* TODO: x が素数なら 1、そうでなければ 0 を返す */
-    return 0;
+    if (x < 2)
+    {
+        return 0;
+    }
+
+    for (int divisor = 2; divisor < x; divisor++)
+    {
+        if (x % divisor == 0)
+        {
+            return 0;
+        }
+    }
+
+    return 1;
 }
